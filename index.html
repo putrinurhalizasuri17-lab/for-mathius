@@ -1,0 +1,306 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Mathius</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: 'Georgia', serif;
+  background: linear-gradient(135deg, #fce4ec, #fff0f5, #f8dce8);
+  overflow: hidden;
+  color: #98566e;
+}
+
+.card {
+  width: 100%;
+  max-width: 400px;
+  min-height: 400px;
+  background: rgba(255,255,255,0.9);
+  border: 1px solid #f4cbd9;
+  border-radius: 20px;
+  padding: 40px 25px;
+  text-align: center;
+  box-shadow: 0 15px 45px rgba(176,92,125,0.15);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  color: #bd718e;
+  font-size: 27px;
+  font-weight: normal;
+  margin-bottom: 25px;
+  letter-spacing: 2px;
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.9;
+  margin-bottom: 25px;
+  color: #8e586d;
+}
+
+button {
+  border: none;
+  padding: 13px 25px;
+  border-radius: 30px;
+  background: #d991aa;
+  color: white;
+  font-size: 14px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  margin: 7px;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #bd718e;
+  transform: translateY(-3px);
+}
+
+.secondary {
+  background: #f3d5df;
+  color: #98566e;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.content {
+  animation: fade 0.7s ease;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  color: #e8a5bb;
+  font-size: 20px;
+  animation: float 8s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.small {
+  font-family: sans-serif;
+  font-size: 11px;
+  color: #c99aaa;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <!-- HALAMAN PEMBUKA -->
+  <section id="awal" class="content">
+    <h1>for mathius</h1>
+
+    <p>
+      i have something to tell you.
+      please take a moment to read this.
+    </p>
+
+    <button onclick="mulai()">
+      open the letter
+    </button>
+  </section>
+
+  <!-- HALAMAN PESAN -->
+  <section id="message" class="hidden content">
+
+    <h1 id="judul">read this</h1>
+
+    <p id="isi"></p>
+
+    <button onclick="berikutnya()" id="next">
+      next
+    </button>
+
+  </section>
+
+  <!-- HALAMAN TERAKHIR -->
+  <section id="akhir" class="hidden content">
+
+    <h1>one last thing</h1>
+
+    <p>
+      so sorry :(
+    </p>
+
+    <button onclick="dimaafkan()">
+      iya, baikan
+    </button>
+
+    <button class="secondary" onclick="belum()">
+      masih ngambek
+    </button>
+
+    <p id="jawaban"></p>
+
+  </section>
+
+  <div class="small">
+    a little letter for you
+  </div>
+
+</div>
+
+<script>
+
+// PESAN DARI KAMU
+const pesan = [
+
+  "for mathius",
+
+  "maaf aku nyebelin mulu :(",
+
+  "aku cuma jealous aja, i'm sorry kalau ga boleh gitu jealousnya.",
+
+  "cepetan sembuh, sedih kalau didiemin kamu, gaada yang mau dibawelin aku. even kamu juga ga mau si",
+
+  "tapi jangan lama lama dieminnya t__t janji ga marah marah lagi (kayanya)",
+
+  "gasukaa diem diemaan :("
+
+];
+
+let index = 0;
+
+
+// MULAI WEBSITE
+function mulai() {
+
+  document.getElementById("awal").classList.add("hidden");
+
+  document.getElementById("message").classList.remove("hidden");
+
+  tampilkan();
+
+}
+
+
+// MENAMPILKAN PESAN
+function tampilkan() {
+
+  const isi = document.getElementById("isi");
+
+  const judul = document.getElementById("judul");
+
+  const next = document.getElementById("next");
+
+  judul.innerText = "read this";
+
+  isi.innerText = pesan[index];
+
+  next.innerText =
+    index === pesan.length - 1
+    ? "last message"
+    : "next";
+
+}
+
+
+// TOMBOL NEXT
+function berikutnya() {
+
+  if (index < pesan.length - 1) {
+
+    index++;
+
+    tampilkan();
+
+  } else {
+
+    document.getElementById("message").classList.add("hidden");
+
+    document.getElementById("akhir").classList.remove("hidden");
+
+  }
+
+}
+
+
+// JIKA DIMAAFKAN
+function dimaafkan() {
+
+  document.getElementById("jawaban").innerText =
+    "oke habis ini ciuman.";
+
+}
+
+
+// JIKA MASIH NGAMBEK
+function belum() {
+
+  document.getElementById("jawaban").innerText =
+    "GABOLEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEH.";
+
+}
+
+
+// ANIMASI HATI
+function buatHati() {
+
+  const hati = document.createElement("div");
+
+  hati.className = "heart";
+
+  hati.innerHTML = "♡";
+
+  hati.style.left = Math.random() * 100 + "vw";
+
+  hati.style.animationDuration =
+    (5 + Math.random() * 5) + "s";
+
+  document.body.appendChild(hati);
+
+  setTimeout(() => hati.remove(), 10000);
+
+}
+
+setInterval(buatHati, 700);
+
+</script>
+
+</body>
+</html>
